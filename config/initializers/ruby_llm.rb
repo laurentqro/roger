@@ -1,6 +1,8 @@
 RubyLLM.configure do |config|
-  config.openai_api_key = ENV['OPENAI_API_KEY'] || Rails.application.credentials.dig(:openai_api_key)
-  # config.default_model = "gpt-4.1-nano"
+  config.anthropic_api_key = Rails.application.credentials.dig(:anthropic, :api_key)
+
+  # Use Claude Sonnet 4.5 for conversation and document generation
+  config.default_model = "claude-sonnet-4-5-20250929"
 
   # Use the new association-based acts_as API (recommended)
   config.use_new_acts_as = true
